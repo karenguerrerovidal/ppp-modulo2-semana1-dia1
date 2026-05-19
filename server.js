@@ -1,7 +1,8 @@
 const express = require("express")
 
 const app = express()
-const puerto = 3000
+const puerto = 5000
+const host = "0.0.0.0"
 
 app.use(express.text())
 
@@ -30,8 +31,8 @@ app.use((req, res) => {
   res.status(404).send("Ruta no encontrada. Revisa la dirección solicitada.")
 })
 
-app.listen(puerto, () => {
-  console.log("Servidor Express funcionando en http://localhost:3000")
+app.listen(puerto, host, () => {
+  console.log(`Servidor Express funcionando en http://${host}:${puerto}`)
   console.log("Rutas disponibles:")
   console.log("GET  /")
   console.log("GET  /campania")
