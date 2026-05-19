@@ -3,7 +3,7 @@ const http = require("http")
 const datos = "Propuesta: crear una campaña comunitaria contra la desinformación."
 
 const opciones = {
-  hostname: "localhost",
+  hostname: "0.0.0.0",
   port: 3000,
   path: "/propuestas",
   method: "POST",
@@ -17,7 +17,7 @@ const solicitud = http.request(opciones, (respuesta) => {
   let cuerpoRespuesta = ""
 
   respuesta.on("data", (parte) => {
-    cuerpoRespuesta = cuerpoRespuesta + parte
+    cuerpoRespuesta = cuerpoRespuesta + parte.toString()
   })
 
   respuesta.on("end", () => {
